@@ -1,5 +1,8 @@
-# Vocabie the vocabulary app
+# Vocabie
 
-https://icyfoxe.github.io/vocabie-app/
+Vocabie the vocabulary app.
 
-Vocabie is a small app for learning new vocabularies. It lets you create a custom, browser-stored library of words to study.
+**[vocabie.app](https://vocabie.app/)**\
+_(previously [icyfoxe.github.io/vocabie-app](https://icyfoxe.github.io/vocabie-app/))_
+
+Vocabie is a simple app for learning new vocabularies. It lets you create a custom, browser-stored library of words to study.
