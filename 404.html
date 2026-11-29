@@ -42,9 +42,21 @@
     <script>
       const theme = localStorage.getItem("theme") || "light";
       document.documentElement.setAttribute("theme", theme);
+
+      // Sync viewport width with body min-width (400px) so 100dvh matches the zoomed-out screen height
+      const viewportMeta = document.querySelector("meta[name=\"viewport\"]");
+      const updateViewport = () => {
+        if (!viewportMeta) return;
+        const target = window.screen.width < 400 ? "width=400" : "width=device-width";
+        if (viewportMeta.getAttribute("content") !== target) {
+          viewportMeta.setAttribute("content", target);
+        }
+      };
+      updateViewport();
+      window.addEventListener("resize", updateViewport);
     </script>
-    <script type="module" crossorigin src="/vocabie-app/assets/index-DufrSVNE.js"></script>
-    <link rel="stylesheet" crossorigin href="/vocabie-app/assets/index-DUTh76W_.css">
+    <script type="module" crossorigin src="/vocabie-app/assets/index-GaX_DTMx.js"></script>
+    <link rel="stylesheet" crossorigin href="/vocabie-app/assets/index-Dp7Cddy2.css">
   </head>
 
   <body>
