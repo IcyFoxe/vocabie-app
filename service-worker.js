@@ -1,1 +1,20 @@
-!function(){"use strict";const e=1795964743894,t=`cache${e}`,s=self.location.pathname.replace(/\/service-worker\.js$/,""),n=["/client/client.8c8aa466.js","/client/inject_styles.803b7e80.js","/client/index.53f54af3.js","/client/privacy-policy.22e4835a.js","/client/import-export.f99275be.js","/client/database.861338d4.js","/client/string-utils.3e659d9f.js","/client/terms-of-use.91432614.js","/client/add-words.63e74e09.js","/client/Pagination.d7a76b2d.js","/client/contact.4bc5954f.js","/client/review.28a2c71c.js","/client/refresh.2b83492d.js","/client/about.3fce9a03.js","/client/learn.8c1c1a4b.js","/client/dexie-export-import.8180cad4.js"].concat(["/service-worker-index.html","/collections/en-jp_1-15.json","/collections/jp-en_hiragana.json","/collections/jp-en_katakana.json","/favicon.ico","/global.css","/img/book.svg","/img/dark-mode-preview.png","/img/light-mode-preview.png","/logo/dexie-dm.svg","/logo/dexie.svg","/logo/discord.svg","/logo/sapper-dm.svg","/logo/sapper.svg","/logo/steam.svg","/logo/svelte-dm.svg","/logo/svelte.svg","/logo-192.png","/logo-512.png","/manifest.json"]).map(e=>e.startsWith(s+"/")?e:`${s}${e}`),c=new Set(n);self.addEventListener("install",e=>{e.waitUntil(caches.open(t).then(e=>e.addAll(n)).then(()=>{self.skipWaiting()}))}),self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(async e=>{for(const s of e)s!==t&&await caches.delete(s);self.clients.claim()}))}),self.addEventListener("fetch",t=>{if("GET"!==t.request.method||t.request.headers.has("range"))return;const s=new URL(t.request.url),n=s.protocol.startsWith("http"),a=s.hostname===self.location.hostname&&s.port!==self.location.port,o=s.host===self.location.host&&c.has(s.pathname),i="only-if-cached"===t.request.cache&&!o;!n||a||i||t.respondWith((async()=>o&&await caches.match(t.request)||async function(t){const s=await caches.open(`offline${e}`);try{const e=await fetch(t);return s.put(t,e.clone()),e}catch(e){const n=await s.match(t);if(n)return n;throw e}}(t.request))())})}();
+// Self-unregistering service worker to clean up the legacy Sapper service worker
+// for returning users. Safe to remove once legacy users have transitioned.
+
+self.addEventListener("install", () => {
+  // Activate immediately so this cleanup worker replaces the legacy Sapper worker
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    (async () => {
+      // Delete all legacy Sapper caches (`cache*` and `offline*`)
+      const cacheKeys = await caches.keys();
+      await Promise.all(cacheKeys.map((key) => caches.delete(key)));
+
+      // Unregister this service worker so future requests bypass SW interception
+      await self.registration.unregister();
+    })(),
+  );
+});

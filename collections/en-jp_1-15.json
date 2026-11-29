@@ -3,17 +3,17 @@
   "formatVersion": 1,
   "data": {
     "databaseName": "Vocabie",
-    "databaseVersion": 2,
+    "databaseVersion": 4,
     "tables": [
       {
-        "name": "vocabie",
-        "schema": "++id,primary,secondary,note,learnedPrimary,learnedSecondary",
+        "name": "entries",
+        "schema": "++id,collectionId,primary,secondary,note,learnedPrimary,learnedSecondary",
         "rowCount": 15
       }
     ],
     "data": [
       {
-        "tableName": "vocabie",
+        "tableName": "entries",
         "inbound": true,
         "rows": [
           {
